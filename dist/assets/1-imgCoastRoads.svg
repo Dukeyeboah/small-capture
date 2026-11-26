@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="780" height="820" viewBox="0 0 780 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Coast + roads" clip-path="url(#clip0_0_124)">
+<path id="Vector" d="M780 470C740 478 700 500 660 505C610 512 580 540 540 548C500 556 470 560 430 580C390 600 350 598 310 612C270 626 240 640 200 650C160 660 120 676 80 690C50 700 20 712 0 720" stroke-width="1.5" stroke="#2C2A29"/>
+<path id="Vector_2" d="M60 0C120 140 210 260 330 330C420 380 520 400 640 400" stroke="#1F1E1E"/>
+<path id="Vector_3" d="M250 0C260 180 300 330 360 470" stroke="#1F1E1E"/>
+<path id="Vector_4" d="M500 0C520 200 560 330 660 505" stroke="#1F1E1E"/>
+</g>
+<defs>
+<clipPath id="clip0_0_124">
+<rect width="780" height="820" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="8" viewBox="0 0 20 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Gates">
+<circle id="Permission" cx="4" cy="4" r="4" fill="#7FD6A0"/>
+<circle id="Client approval" cx="16" cy="4" r="4" fill="#6B6763"/>
+</g>
+</svg>
