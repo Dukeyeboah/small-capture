@@ -19,7 +19,7 @@ export function mergeNewRecords(current,imported){
 }
 export class SyncError extends Error{constructor(message,status,code){super(message);this.status=status;this.code=code;}}
 export class SharedClient{
- constructor(fetcher=fetch){this.fetcher=fetcher;this.pending=null;}
+ constructor(fetcher=(...args)=>fetch(...args)){this.fetcher=fetcher;this.pending=null;}
  async request(options={}){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
   try{const response=await this.fetcher('/api/workspace',{cache:'no-store',...options,signal:controller.signal});
