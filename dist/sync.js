@@ -28,7 +28,7 @@ export class SharedClient{
    return data;
   }catch(error){if(error.name==='AbortError')throw new SyncError('The connection timed out. Your draft is still open; retry saving.',0,'timeout');throw error;}finally{clearTimeout(timer);}
  }
- async read(revision){return this.request({headers:revision===undefined?{}:{'If-None-Match':String(revision)}});}
+ async read(revision){return this.request({headers:revision===undefined?{}:{'X-Workspace-Revision':String(revision)}});}
  async write(base,next,actor,message,mutationId){
   const patch=makeChanges(base,next),key=JSON.stringify({...patch,actor,message});
   if(!this.pending||this.pending.key!==key)this.pending={key,body:JSON.stringify({...patch,actor,message,mutationId})};

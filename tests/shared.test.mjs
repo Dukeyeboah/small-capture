@@ -45,7 +45,7 @@ test('API reports setup and validation failures, serves shared revisions and com
  assert.equal((await call('POST','broken',store)).status,400);
  assert.equal((await call('POST',{},store)).status,400);
  assert.equal((await call('DELETE',null,store)).status,405);
- assert.equal((await call('GET',null,store,{'if-none-match':'0'})).body.unchanged,true);
+ assert.equal((await call('GET',null,store,{'x-workspace-revision':'0'})).body.unchanged,true);
  const next=clone(state);next.sites[0].owner='Duke';assert.equal((await call('POST',request(state,next),store)).status,200);
  assert.equal((await call('GET',null,store)).body.workspace.sites[0].owner,'Duke');
 });

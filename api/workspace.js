@@ -13,7 +13,7 @@ export async function handleWorkspace(req,res,getStore){
  }
  try{
   const activeStore=getStore();
-  if(req.method==='GET'){const workspace=await activeStore.read();if(req.headers['if-none-match']===String(workspace.revision))return send(200,{unchanged:true,revision:workspace.revision});return send(200,{workspace});}
+  if(req.method==='GET'){const workspace=await activeStore.read();if(req.headers['x-workspace-revision']===String(workspace.revision))return send(200,{unchanged:true,revision:workspace.revision});return send(200,{workspace});}
   if(Number(req.headers['content-length'])>2_000_000)return send(413,{error:'Save fewer records at once (maximum 2 MB).'});
   const raw=typeof req.body==='string'?req.body:JSON.stringify(req.body);
   if(!raw||Buffer.byteLength(raw)>2_000_000)return send(413,{error:'Save fewer records at once (maximum 2 MB).'});
