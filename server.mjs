@@ -2,9 +2,11 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 const root = resolve('dist');
+const {default:workspaceHandler}=await import('./api/workspace.js');
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'};
 createServer(async (req,res) => {
   try {
+    if(new URL(req.url,'http://localhost').pathname==='/api/workspace'){let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>2_000_000){res.writeHead(413);res.end();return;}}req.body=body;return workspaceHandler(req,res);}
     const path = resolve(root, '.' + decodeURIComponent(new URL(req.url,'http://localhost').pathname));
     if(path!==root && !path.startsWith(root+sep)) {res.writeHead(403);res.end();return;}
     const file=path===root?resolve(root,'index.html'):path;
