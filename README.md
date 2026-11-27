@@ -1,55 +1,58 @@
-# Small Capture — Stage 1
+# Small Capture — Stage 2 public testing preview
 
-A first working planning slice for the Ghana capture project, designed to become a module of Small Central.
+A Ghana capture operations prototype and future Small Central module. The public preview requires no sign-in. A simulated tester picker labels changes as Reez, Kofi, David, Kojo or Duke; it does not verify identity or enforce roles.
 
-## Run locally
+## Run and check
 
 Requires Node.js 20 or newer. No dependencies to install.
 
 ```sh
 npm start
-```
-
-Open http://127.0.0.1:4173. Keep this origin stable to reuse browser data.
-
-## Try it
-
-1. Open Sites and add a location, with planned short, medium and long sequence counts.
-2. Record site permission with an evidence reference.
-3. Record the separate client capture-plan approval with its evidence reference.
-4. Return to Today to see readiness and planned footage totals update.
-5. Refresh to check persistence, then export a JSON backup from Workspace.
-
-Example sites are fictional planning records, even when they use real place names. They do not imply permission, client approval or a booking. Archive examples from Workspace to focus on your own plan. Individual archived sites can be restored.
-
-## Included
-
-- Responsive Today dashboard and Sites list/detail editor
-- Search, type and readiness filters, archive/restore
-- Two independent approval gates, required evidence references and permission expiry checks
-- Duration-based planning totals using 1:45, 3:30 and 7:00 assumptions
-- Separate photography, scanning and drone rights fields
-- Local change history and browser persistence with cross-tab overwrite protection
-- Validated JSON export/import; imports download the prior workspace before replacement
-- Adjustable accepted-footage goal, with accepted progress kept at zero until production tracking exists
-
-Changing a location's identity clears its granted site permission for reconfirmation. Changing its capture-plan scope clears approved client status for reapproval. The history records this. Permission expiry is checked against the current date in Africa/Accra. Readiness here means ready to plan; it does not certify equipment, crew, conditions or flight permissions.
-
-## Not yet included
-
-Shared database, authentication/roles inside the app, real map/geocoding, trips, scheduling, capture ingestion, camera integration, automatic file verification, uploads, QC, financial tracking, AI planning and offline sync. The map background is the original illustrative Figma artwork, not a navigation map. Evidence references are text, not uploaded documents.
-
-The private hosted Site controls who can open the app. App records still live only in each browser's localStorage, not on the hosting server. A different browser, device or URL has a separate workspace. Do not rely on localStorage as the sole backup. If two tabs change the workspace, reload is required before saving in the older tab.
-
-## Files and checks
-
-`dist/` is the buildless deployable application. `model.js` contains portable business rules; `app.js` handles presentation and persistence. `styles.css` contains the Figma-derived visual tokens and responsive layout. The original logo and map assets are local SVG files.
-
-```sh
 npm run check
 npm test
 ```
 
-The source can be committed to a private GitHub repository. Browser records, exported data, credentials and private project evidence should remain outside source control. The Sites repository is separate from the user's GitHub; no user GitHub repository has been created by this stage.
+Open http://127.0.0.1:4173. Keep the same origin to reuse browser data.
 
-Future migration: retain stable site IDs and schema-versioned exports when moving persistence into a shared API/database. Add team identity and authorization before shared production use. Native browser validation is usability support, not server-side security.
+## Included
+
+- Today: live active planning totals, readiness, duration mix and client-accepted footage.
+- Sites: create/edit, independent permission and client gates, evidence references, expiry, archive/restore, search and cluster/type filters.
+- All 151 proposed locations in 10 clusters from Figma page 05, read 27 November 2026. Original IDs, names, areas, categories, activity, phase, proposed sequence counts and cautions are retained. Mixed indoor/outdoor locations are labelled Mixed. Region values resolve the multi-region clusters (including Savannah and Bono East).
+- The catalogue starts without approval or invented short/medium/long splits. Proposed sequence counts are displayed separately; choose a duration mix before planned minutes accrue. Stream permission states remain unconfirmed.
+- Visit days and periods, explicit 12-hour AM/PM time selectors, same-day range validation, and all 16 Ghana regions.
+- Footage: manual original/batch references, captured minutes, partial accepted/rejected decisions with evidence, pending totals, reversible voiding and duplicate-reference checks. Changing original identity or volume resets previous decisions for reconfirmation. No files are uploaded or automatically verified.
+- Named per-record history and an Activity view. Earlier history remains attributed to Unknown (earlier version). This is a local testing history, not a secure audit log.
+- Schema-versioned JSON export/import, v1 migration, local persistence and cross-tab overwrite checks.
+
+## Data and migration
+
+Records live only in each browser's localStorage. They are not stored on the hosting server and do not sync between teammates, devices or browser profiles. Export backups to share test results. The simulated identity is per tab/session. Anyone can select any test name.
+
+Existing v1 records are preserved. The catalogue is added once without overwriting existing test/example sites or their histories. Earlier six fictional examples remain separately labelled; use Workspace → Archive example sites to remove them from active planning. Fresh visitors start with only the 151 candidates. Old free-text visit notes remain visible and unchanged until a structured window is selected.
+
+Accepted minutes count only from non-voided footage records with client decision evidence. Archiving a site removes planning estimates but does not erase historical captured/accepted footage. A footage reference identifies one distinct original set; duplicate detection is textual, not file hashing.
+
+## Suggested test
+
+1. Choose Duke. Add TEST — Studio Courtyard; select Greater Accra, Weekend, Afternoon, 1:00 PM to 3:30 PM.
+2. Enter 7 short, 2 medium, 1 long: expect 26.25 minutes. Save and refresh.
+3. Grant site permission and client approval with TEST evidence; change the plan and verify reapproval is required.
+4. Switch to Kofi. Open Footage and log TEST-CAM1-001 against the test site: 20 captured, 12 accepted, 3 rejected, with TEST decision evidence. Expect 5 pending minutes and 0.2 accepted hours on Today.
+5. Check Activity for Duke and Kofi. Change captured minutes to 22: the decision resets to 0, with 22 pending.
+6. Archive the site: active planning drops by 26.25 minutes. Footage history remains.
+7. Export a backup. Import only into a disposable test workspace, since import replaces records after confirmation and downloads the previous workspace first.
+
+## Not yet included
+
+Shared database or realtime collaboration, real authentication and role enforcement, tamper-resistant audit history, trips and scheduling, crew/kit allocation, file storage and QC, camera ingestion, AI planning, offline synchronization and financial tracking. The Figma map is illustrative.
+
+## Validation
+
+Automated checks cover catalogue completeness and unique IDs, legacy migration, exact duration calculations, readiness/expiry/archive rules, visit ranges, partial client decisions, duplicate references, evidence requirements and voided totals. Browser checks cover named tester switching, structured site saving, footage validation, decision resets, persistence and responsive layout.
+
+The supplied 27 November v1 backup validates: 7 original records, 1 archived test site with 26.25 planned minutes; 164.5 active planned minutes. Migration preserves them and adds 151 candidates. It is not bundled into the public app.
+
+## Source and hosting
+
+`dist/` is the static app; `model.js` contains business rules, `catalog.js` the Figma proposals, and `app.js` UI/persistence. `.openai/hosting.json` retains the existing Site identity. The Sites source repository is separate from the user's GitHub. No user GitHub repository has been created or pushed.
