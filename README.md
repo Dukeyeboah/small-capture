@@ -55,4 +55,12 @@ The supplied 27 November v1 backup validates: 7 original records, 1 archived tes
 
 ## Source and hosting
 
-`dist/` is the static app; `model.js` contains business rules, `catalog.js` the Figma proposals, and `app.js` UI/persistence. `.openai/hosting.json` retains the existing Site identity. The Sites source repository is separate from the user's GitHub. No user GitHub repository has been created or pushed.
+`dist/` is the static app; `model.js` contains business rules, `catalog.js` the Figma proposals, and `app.js` UI/persistence. `.openai/hosting.json` retains the existing Site identity. GitHub source: https://github.com/Dukeyeboah/small-capture. The existing Sites preview remains available while Vercel hosting is configured.
+
+## Vercel deployment
+
+Import `Dukeyeboah/small-capture` into Vercel with the repository root as the Root Directory. `vercel.json` selects Other, skips dependency installation, runs syntax/rule checks, and serves `dist/`. No environment variables are required. Choose the available project name closest to `small-capture`; Vercel assigns the production URL.
+
+For the public testing link, verify that production Deployment Protection does not require a Vercel login. GitHub commits on the production branch can trigger deployments once the Git integration is connected.
+
+Browser records are scoped to the site origin. Export from the old preview and import through Workspace on the new Vercel URL. Records and backup exports must remain outside this repository.
